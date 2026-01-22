@@ -1,0 +1,2 @@
+require("zora")
+print("hello")
