@@ -1,2 +1,2 @@
 require("zora")
-print("hello")
+print("hello this is to test fugitive")
