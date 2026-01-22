@@ -1,8 +1,8 @@
 return {
   "nvim-treesitter/nvim-treesitter",
   lazy = false, -- REQUIRED (no lazy loading)
-  --build = ":TSUpdate",
-
+  build = ":TSUpdate",
+  --needs the tree-sitter-cli install using rust gang 
   config = function()
     local ts = require("nvim-treesitter")
 
