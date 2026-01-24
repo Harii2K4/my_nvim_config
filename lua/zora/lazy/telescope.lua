@@ -8,37 +8,28 @@ return {
     },
 
     config = function()
-      require('telescope').setup({})
-       -- require("telescope").setup({
-       --     defaults = {
-       --         preview = {
-       --             treesitter = false,
-       --         },
-       --     },
-       -- })
-
+        require('telescope').setup({})
 
         local builtin = require('telescope.builtin')
-	--project files space+pf for search files
+        --project files space+pf for search files
         vim.keymap.set('n', '<leader>pf', builtin.find_files, {})
-	--ctrl + p to search git files 
+        --ctrl + p to search git files
         vim.keymap.set('n', '<C-p>', builtin.git_files, {})
-	--search the word under the cursor 
+        --search the word under the cursor
         vim.keymap.set('n', '<leader>pws', function()
             local word = vim.fn.expand("<cword>")
             builtin.grep_string({ search = word })
         end)
-	--also to search word but takes the word up until space 
+        --also to search word but takes the word up until space
         vim.keymap.set('n', '<leader>pWs', function()
             local word = vim.fn.expand("<cWORD>")
             builtin.grep_string({ search = word })
         end)
-	--grep search for a word in a file 
+        --grep search for a word in a file
         vim.keymap.set('n', '<leader>ps', function()
             builtin.grep_string({ search = vim.fn.input("Grep > ") })
         end)
-	--to search in the --help 
+        --to search in the --help
         vim.keymap.set('n', '<leader>vh', builtin.help_tags, {})
     end
 }
-
