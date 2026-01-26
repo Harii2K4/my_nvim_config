@@ -1,32 +1,40 @@
 vim.g.mapleader = " "
 --to get back into the file tree
 vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
-
 --paste after selection in visual mode without ruining the buffer
 vim.keymap.set("x", "<leader>p", [["_dP]])
 --copy into clipboard using motions
 vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
 --copy line to clipboard
 vim.keymap.set("n", "<leader>Y", [["+Y]])
+--search and replace word
+vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 --deletes without replacing the buffer
 vim.keymap.set({ "n", "v" }, "<leader>d", "\"_d")
 vim.keymap.set("n", "<leader>dd", "\"_dd")
+--funone when bored
+vim.keymap.set("n", "<leader>ca", function()
+    require("cellular-automaton").start_animation("make_it_rain")
+end)
+
 --for moving from vertical to horizontal while keeping the cursor
 vim.keymap.set("n", "J", "mzJ`z")
 --for line movement in visual mode(Vs code alt + shift )
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
---fun one when bored
-vim.keymap.set("n", "<leader>ca", function()
-    require("cellular-automaton").start_animation("make_it_rain")
-end)
+--indent paragraph witout moving cursor
+vim.keymap.set("n", "=ap", "ma=ap'a")
+
 -- Remap Alt+w to behave like Ctrl+w
 vim.keymap.set("n", "<M-w>", "<C-w>", { noremap = true, silent = true })
 --centre the line you jump to using page down and up
-vim.keymap.set("n", "<C-d>", "<C-d>zz")
-vim.keymap.set("n", "<C-u>", "<C-u>zz")
---indent paragraph witout moving cursor
-vim.keymap.set("n", "=ap", "ma=ap'a")
---search and replace word
-vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+vim.keymap.set("n", "<M-d>", "<C-d>zz")
+vim.keymap.set("n", "<M-u>", "<C-u>zz")
+--creates new open new tmux session
 vim.keymap.set("n", "<M-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
+--for indenting because i cant type gv
+vim.keymap.set("v", ">", ">gv")
+vim.keymap.set("v", "<", "<gv")
+--remapping ctrl + o and ctrl + i
+vim.keymap.set("n", "<M-o>", "<C-o>")
+vim.keymap.set("n", "<M-i>", "<C-i>")

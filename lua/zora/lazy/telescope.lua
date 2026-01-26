@@ -8,8 +8,18 @@ return {
     },
 
     config = function()
-        require('telescope').setup({})
-
+        -- require('telescope').setup({})
+        -- Use this to add more results without clearing the trouble list
+        local add_to_trouble = require("trouble.sources.telescope").add
+        local telescope = require("telescope")
+        telescope.setup({
+            defaults = {
+                mappings = {
+                    i = { ["<leader>ta"] = add_to_trouble },
+                    n = { ["<<leader>ta"] = add_to_trouble },
+                },
+            },
+        })
         local builtin = require('telescope.builtin')
         --project files space+pf for search files
         vim.keymap.set('n', '<leader>pf', builtin.find_files, {})
