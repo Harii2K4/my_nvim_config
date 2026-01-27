@@ -10,14 +10,12 @@ return {
         "hrsh7th/cmp-path",
         "hrsh7th/cmp-cmdline",
         "hrsh7th/nvim-cmp",
-        "j-hui/fidget.nvim",
+        "folke/snacks.nvim",
     },
     config = function()
         local cmp = require("cmp")
         local server_list = { "pyright", "jsonls", "lua_ls", "rust_analyzer", "vtsls", "tailwindcss" }
         local default_server = { "pyright", "jsonls", "rust_analyzer", "vtsls" }
-        --fidget setup
-        require("fidget").setup({})
         --conform setup
         require("conform").setup({
             formatters_by_ft = {

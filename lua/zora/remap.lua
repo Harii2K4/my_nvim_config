@@ -38,3 +38,8 @@ vim.keymap.set("v", "<", "<gv")
 --remapping ctrl + o and ctrl + i
 vim.keymap.set("n", "<M-o>", "<C-o>")
 vim.keymap.set("n", "<M-i>", "<C-i>")
+--using the homw row for motion
+vim.keymap.set("i", "<M-h>", "<Left>")
+vim.keymap.set("i", "<M-l>", "<Right>")
+vim.keymap.set("i", "<M-j>", "<Down>")
+vim.keymap.set("i", "<M-k>", "<Up>")
