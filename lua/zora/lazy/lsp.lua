@@ -110,7 +110,13 @@ return {
                 { name = 'nvim_lsp' },
             }, {
                 { name = 'buffer' },
-            })
+            }),
+        })
+        --cmp setup for snacks
+        cmp.setup.filetype({ "snacks_input" }, {
+            sources = cmp.config.sources({
+                { name = 'buffer' }, -- Allows autocompletion of words from your open files
+            }),
         })
         --enable the servers
         for _, server in ipairs(server_list) do

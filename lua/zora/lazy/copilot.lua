@@ -41,7 +41,8 @@ return {
                     -- Cycle to the previous completion.
                     prev = "<M-[>",
                 }
-            }
+            },
+            vim.cmd([[cab ct Codeium Toggle]])
         })
     end
 }

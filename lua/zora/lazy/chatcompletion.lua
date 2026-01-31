@@ -14,6 +14,8 @@ return {
         },
     },
     config = function()
+        local adapters_list = { "anthropic", "openai_responses", "openrouter", "ollama" }
+        local default_adapter_inline = "openai_responses"
         --setup for model
         require("codecompanion").setup({
             display = {
@@ -59,7 +61,7 @@ return {
             },
             interactions = {
                 inline = {
-                    adapter = "openai_responses",
+                    adapter = default_adapter_inline,
                 },
                 chat   = {
                     adapter = "openrouter",
@@ -134,7 +136,14 @@ return {
                                 },
                             },
                         })
-                    end
+                    end,
+                    ollama = function()
+                        return require("codecompanion.adapters").extend("ollama", {
+                            schema = {
+                                model = { default = "qwen2.5-coder:7b" },
+                            },
+                        })
+                    end,
 
                 },
             },
@@ -156,16 +165,55 @@ return {
             }
         })
         --remaps
-        vim.keymap.set({ "n", "v" }, "<leader>ci", "<cmd>CodeCompanion<cr>", { noremap = true, silent = true })
         vim.keymap.set("n", "<leader>ch", "<cmd>CodeCompanionChat<cr>", { noremap = true, silent = true })
-        vim.keymap.set("n", "<leader>cf", function()
-            vim.ui.input({ prompt = "Prompt: " }, function(input)
-                -- Check if the user provided input and didn't cancel (Esc)
-                if input and input ~= "" then
-                    -- Run the command
-                    vim.cmd("CodeCompanion " .. input .. " #{buffer}")
+        -- Expand 'cc' into 'CodeCompanion' in the command line
+        vim.cmd([[cab cc CodeCompanion]])
+        vim.keymap.set({ "n", "v" }, "<C-a>", "<cmd>CodeCompanionActions<cr>", { noremap = true, silent = true })
+        -- inline command
+        vim.keymap.set({ "n", "v" }, "<leader>ci", function()
+            local mode = vim.fn.mode()
+            -- This function runs AFTER you type your prompt
+            local function callback(input)
+                if not input or input == "" then return end
+                if mode == "v" or mode == "V" or mode == "\22" then
+                    vim.cmd(string.format("'<,'>CodeCompanion adapter=%s %s", default_adapter_inline, input))
+                else
+                    vim.cmd(string.format("CodeCompanion adapter=%s %s", default_adapter_inline, input))
                 end
-            end)
-        end, { noremap = true, silent = true, desc = "CodeCompanion with Buffer" })
+            end
+            if mode == "v" or mode == "V" or mode == "\22" then
+                -- Force exit visual mode to update the '< and '> marks
+                vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "n", false)
+                vim.schedule(function()
+                    vim.ui.input({ prompt = string.format("Ask Me Lil Bro{%s}: ", default_adapter_inline) }, callback)
+                end)
+            else
+                vim.ui.input({ prompt = string.format("Ask Me Lil Bro{%s}: ", default_adapter_inline) }, callback)
+            end
+        end, { noremap = true, silent = true })
+        --for change inline model adapter
+        local function change_adapter()
+            vim.ui.select(
+                adapters_list,
+                {
+                    prompt = "Select Adapter",
+                    format_item = function(item)
+                        if item == default_adapter_inline then
+                            return item .. " (current)"
+                        end
+                        return item
+                    end
+                },
+                function(choice)
+                    if choice then
+                        default_adapter_inline = choice
+                        vim.notify("Adapter changed to " .. choice, "info")
+                    end
+                end
+
+
+            )
+        end
+        vim.keymap.set("n", "<leader>cm", change_adapter, { noremap = true, silent = true })
     end
 }
