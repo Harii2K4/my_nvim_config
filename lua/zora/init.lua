@@ -60,7 +60,8 @@ vim.filetype.add({
         [".env.local"] = "sh",
         [".env.production"] = "sh",
         [".env.development"] = "sh",
-        ["dev.vars"] = "sh", -- Specific Cloudflare file
+        ["dev.vars"] = "sh",         -- Specific Cloudflare file
+        ["credentials.json"] = "sh", -- Specific Cloudflare file
     },
     pattern = {
         ["%.env%.[%w_.-]+"] = "sh", -- Fallback: ANY file starting with .env. gets 'sh'
