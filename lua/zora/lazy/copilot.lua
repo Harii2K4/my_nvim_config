@@ -12,7 +12,11 @@ return {
             virtual_text = {
                 enabled = true,
                 -- A mapping of filetype to true or false, to enable virtual text.
-                filetypes = {},
+                filetypes = {
+                    dotenv = false,
+                    env = false,
+                    sh = false,
+                },
                 -- Whether to enable virtual text of not for filetypes not specifically listed above.
                 default_filetype_enabled = true,
                 -- How long to wait (in ms) before requesting completions after typing stops.
@@ -42,7 +46,8 @@ return {
                     prev = "<M-[>",
                 }
             },
-            vim.cmd([[cab ct Codeium Toggle]])
+            vim.cmd([[cab ct Codeium Toggle]]),
+
         })
     end
 }
