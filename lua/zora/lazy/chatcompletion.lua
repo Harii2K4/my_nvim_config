@@ -140,11 +140,61 @@ return {
                     ollama = function()
                         return require("codecompanion.adapters").extend("ollama", {
                             schema = {
-                                model = { default = "qwen2.5-coder:7b" },
+                                model = {
+                                    default = "qwen3:4b-instruct-2507-q4_K_M",
+                                },
+                                options = {
+                                    temperature = 0.1, -- Low temp for deterministic code
+                                    num_ctx = 4096,
+                                },
                             },
+                            params = {
+                                system =
+                                "You are a code completion assistant. Respond with ONLY the requested code. No markdown, no explanations, no comments about what you're doing."
+                            },
+
                         })
                     end,
+                    handlers = {
+                        form_output = function(self, data, context)
+                            -- Debug: confirm this function is actually being called
+                            vim.notify("Handler triggered!", vim.log.levels.INFO)
 
+                            -- Safety check
+                            if not data then
+                                vim.notify("No data received", vim.log.levels.WARN)
+                                return ""
+                            end
+
+                            -- Parse Ollama JSON response
+                            local ok, decoded = pcall(vim.json.decode, data)
+                            if not ok then
+                                vim.notify("JSON parse fail: " .. tostring(decoded), vim.log.levels.ERROR)
+                                return ""
+                            end
+
+                            if not decoded.response then
+                                vim.notify("No .response field", vim.log.levels.WARN)
+                                return ""
+                            end
+
+                            local output = decoded.response
+                            vim.notify("Raw response: " .. output, vim.log.levels.INFO)
+
+                            -- Strip markdown fences
+                            output = output:gsub("```[%w]*\n?", ""):gsub("```", "")
+                            -- Trim whitespace
+                            output = output:gsub("^%s+", ""):gsub("%s+$", "")
+
+                            -- CRITICAL: Never return nil
+                            if output == "" then
+                                vim.notify("Output empty after processing", vim.log.levels.WARN)
+                                return ""
+                            end
+
+                            return output
+                        end
+                    },
                 },
             },
             extensions = {

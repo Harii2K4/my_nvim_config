@@ -4,7 +4,6 @@ require("zora.lazy_init")
 --create an autocmd group to make life easy
 local augroup = vim.api.nvim_create_augroup
 local ZoraGroup = augroup('ZoraGroup ', {})
-
 local autocmd = vim.api.nvim_create_autocmd
 local yank_group = augroup('HighlightYank', {})
 --hot reload configs
@@ -72,7 +71,6 @@ vim.filetype.add({
 local function is_git_ignored(filepath)
     -- Use 'git check-ignore' command
     vim.fn.system("git check-ignore -q " .. vim.fn.shellescape(filepath))
-    print(vim.v.shell_error)
     -- check the exit code
     return vim.v.shell_error == 0
 end
