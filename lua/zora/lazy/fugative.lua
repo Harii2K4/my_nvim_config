@@ -29,9 +29,9 @@ return {
                 vim.keymap.set("n", "<leader>t", ":Git push -u origin ", opts);
             end,
         })
-
-        --for diffs global
-        vim.keymap.set("n", "gu", "<cmd>diffget //2<CR>")
-        vim.keymap.set("n", "gh", "<cmd>diffget //3<CR>")
+        vim.cmd([[cab gl Git log --all --graph --decorate]])
+        -- --for diffs global
+        -- vim.keymap.set("n", "<leader>gu", "<cmd>diffget //2<CR>")
+        -- vim.keymap.set("n", "<leader>gh", "<cmd>diffget //3<CR>")
     end
 }

@@ -1,7 +1,7 @@
 return {
     "nvim-telescope/telescope.nvim",
-
-    tag = "v0.1.9",
+    -- tag = "v0.1.9",
+    version = "*",
 
     dependencies = {
         "nvim-lua/plenary.nvim"
@@ -25,7 +25,7 @@ return {
         vim.keymap.set('n', '<leader>pf', builtin.find_files, {})
         --ctrl + p to search git files
         vim.keymap.set('n', '<C-p>', builtin.git_files, {})
-        --search the word under the cursor
+        -- the word under the cursor
         vim.keymap.set('n', '<leader>pws', function()
             local word = vim.fn.expand("<cword>")
             builtin.grep_string({ search = word })

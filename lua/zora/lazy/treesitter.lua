@@ -26,10 +26,7 @@ return {
             "json",
             "markdown", "markdown_inline", "html", "latex", "typst", "yaml"
         })
-
-        ----------------------------------------------------------------
         -- Highlighting (Neovim-native)
-        ----------------------------------------------------------------
         vim.api.nvim_create_autocmd("FileType", {
             callback = function(args)
                 -- 1. Resolve language from buffer filetype
@@ -62,9 +59,7 @@ return {
         })
 
 
-        ----------------------------------------------------------------
         -- Indentation (plugin-owned, optional)
-        ----------------------------------------------------------------
         vim.api.nvim_create_autocmd("FileType", {
             callback = function()
                 vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"

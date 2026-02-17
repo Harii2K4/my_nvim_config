@@ -11,7 +11,7 @@ end
 return {
     {
         "folke/tokyonight.nvim",
-        lazy = false, -- load immediately
+        lazy = false,    -- load immediately
         priority = 1000, -- load before all other plugins
         config = function()
             require("tokyonight").setup({
