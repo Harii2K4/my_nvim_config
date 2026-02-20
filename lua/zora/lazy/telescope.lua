@@ -18,6 +18,15 @@ return {
                     i = { ["<leader>ta"] = add_to_trouble },
                     n = { ["<<leader>ta"] = add_to_trouble },
                 },
+                file_ignore_patterns = {
+                    "venv/",
+                    "__pycache__/",
+                    "env/",
+                    ".venv/",
+                    "*/venv/*",
+                    "*/.venv/*",
+                    -- Add other patterns as needed
+                },
             },
         })
         local builtin = require('telescope.builtin')
@@ -41,5 +50,8 @@ return {
         end)
         --to search in the --help
         vim.keymap.set('n', '<leader>vh', builtin.help_tags, {})
+        vim.keymap.set("n", "<leader>ff", function()
+            builtin.find_files({ no_ignore = true })
+        end, { desc = "Find files (including ignored)" })
     end
 }
