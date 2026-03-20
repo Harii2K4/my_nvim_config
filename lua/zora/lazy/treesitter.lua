@@ -24,7 +24,9 @@ return {
             "bash",
             "python",
             "json",
-            "markdown", "markdown_inline", "html", "latex", "typst", "yaml"
+            "markdown", "markdown_inline", "html", "latex", "typst", "yaml",
+            "nu"
+
         })
         -- Highlighting (Neovim-native)
         vim.api.nvim_create_autocmd("FileType", {

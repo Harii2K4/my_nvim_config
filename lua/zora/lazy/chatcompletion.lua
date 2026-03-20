@@ -132,7 +132,7 @@ return {
                             },
                             schema = {
                                 model = {
-                                    default = "upstage/solar-pro-3:free",
+                                    default = "inception/mercury-2",
                                 },
                             },
                         })
@@ -141,7 +141,7 @@ return {
                         return require("codecompanion.adapters").extend("ollama", {
                             schema = {
                                 model = {
-                                    default = "qwen3:4b-instruct-2507-q4_K_M",
+                                    default = "qwen3.5:4b",
                                 },
                                 options = {
                                     temperature = 0.1, -- Low temp for deterministic code
@@ -149,6 +149,7 @@ return {
                                 },
                             },
                             params = {
+                                think = false,
                                 system =
                                 "You are a code completion assistant. Respond with ONLY the requested code. No markdown, no explanations, no comments about what you're doing."
                             },
