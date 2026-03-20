@@ -12,7 +12,9 @@ vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><
 --deletes without replacing the buffer
 vim.keymap.set({ "n", "v" }, "<leader>d", "\"_d")
 vim.keymap.set("n", "<leader>dd", "\"_dd")
---funone when bored
+--deletes the whole buffer and enters insert mode
+vim.keymap.set("n", "<leader>da", "ggVGc")
+--fun one when bored
 vim.keymap.set("n", "<leader>ca", function()
     require("cellular-automaton").start_animation("make_it_rain")
 end)
