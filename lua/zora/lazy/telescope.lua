@@ -4,7 +4,8 @@ return {
     version = "*",
 
     dependencies = {
-        "nvim-lua/plenary.nvim"
+        "nvim-lua/plenary.nvim",
+        { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
     },
 
     config = function()
@@ -32,6 +33,12 @@ return {
         local builtin = require('telescope.builtin')
         --project files space+pf for search files
         vim.keymap.set('n', '<leader>pf', builtin.find_files, {})
+        --get into the nvim config directory
+        vim.keymap.set('n', '<leader>en', function()
+            builtin.find_files {
+                cwd = vim.fn.stdpath("config")
+            }
+        end, {})
         --ctrl + p to search git files
         vim.keymap.set('n', '<C-p>', builtin.git_files, {})
         -- the word under the cursor
@@ -45,9 +52,7 @@ return {
             builtin.grep_string({ search = word })
         end)
         --grep search for a word in a file
-        vim.keymap.set('n', '<leader>ps', function()
-            builtin.grep_string({ search = vim.fn.input("Grep > ") })
-        end)
+        vim.keymap.set('n', '<leader>ps', builtin.live_grep, { desc = 'Telescope live grep' })
         --to search in the --help
         vim.keymap.set('n', '<leader>vh', builtin.help_tags, {})
         vim.keymap.set("n", "<leader>ff", function()
