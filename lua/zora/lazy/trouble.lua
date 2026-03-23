@@ -29,11 +29,11 @@ return {
             "<cmd>Trouble diagnostics toggle filter.severity = vim.diagnostic.severity.ERROR <cr>",
             desc = "for providing only errors for workspace",
         },
-        vim.keymap.set("n", "<M-n>", function()
+        vim.keymap.set("n", "]t", function()
             require("trouble").next({ skip_groups = true, jump = true });
         end),
 
-        vim.keymap.set("n", "<M-p>", function()
+        vim.keymap.set("n", "[t", function()
             require("trouble").prev({ skip_groups = true, jump = true });
         end),
     },
