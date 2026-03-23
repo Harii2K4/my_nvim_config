@@ -29,15 +29,12 @@ return {
             "<cmd>Trouble diagnostics toggle filter.severity = vim.diagnostic.severity.ERROR <cr>",
             desc = "for providing only errors for workspace",
         },
-        {
-            "<leader>tl",
-            "<cmd>Trouble loclist toggle<cr>",
-            desc = "Location List (Trouble)",
-        },
-        {
-            "<leader>tq",
-            "<cmd>Trouble qflist toggle<cr>",
-            desc = "Quickfix List (Trouble)",
-        },
+        vim.keymap.set("n", "<M-n>", function()
+            require("trouble").next({ skip_groups = true, jump = true });
+        end),
+
+        vim.keymap.set("n", "<M-p>", function()
+            require("trouble").prev({ skip_groups = true, jump = true });
+        end),
     },
 }

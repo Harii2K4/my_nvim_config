@@ -6,9 +6,6 @@ return {
         local harpoon = require("harpoon")
 
         harpoon:setup()
-        
-
- 
         vim.keymap.set("n", "<leader>a", function() harpoon:list():add() end)
         vim.keymap.set("n", "<A-e>", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end)
 
@@ -16,9 +13,5 @@ return {
         vim.keymap.set("n", "<A-j>", function() harpoon:list():select(2) end)
         vim.keymap.set("n", "<A-k>", function() harpoon:list():select(3) end)
         vim.keymap.set("n", "<A-l>", function() harpoon:list():select(4) end)
-
-        -- Toggle previous & next buffers stored within Harpoon list
-        vim.keymap.set("n", "<A-p>", function() harpoon:list():prev() end)
-        vim.keymap.set("n", "<A-n>", function() harpoon:list():next() end)
-    end 
+    end
 }
