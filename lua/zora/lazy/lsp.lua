@@ -11,17 +11,45 @@ return {
         "hrsh7th/cmp-cmdline",
         "hrsh7th/nvim-cmp",
         "folke/snacks.nvim",
+        "onsails/lspkind.nvim"
     },
     config = function()
         local cmp = require("cmp")
-        local server_list = { "pyright", "jsonls", "lua_ls", "rust_analyzer", "vtsls", "tailwindcss" }
-        local default_server = { "pyright", "jsonls", "rust_analyzer", "vtsls" }
+        local lspkind = require('lspkind')
+        cmp.setup {
+            formatting = {
+                fields = { 'icon', 'abbr', 'kind', 'menu' },
+                format = lspkind.cmp_format({
+                    maxwidth = {
+                        menu = 50,            -- leading text (labelDetails)
+                        abbr = 50,            -- actual suggestion item
+                    },
+                    ellipsis_char = '...',    -- when popup menu exceed maxwidth, the truncated part would show ellipsis_char instead (must define maxwidth first)
+                    show_labelDetails = true, -- show labelDetails in menu. Disabled by default
+                })
+            },
+            window = {
+                completion = cmp.config.window.bordered({
+                    border = "rounded", -- "single"|"double"|"rounded"|"solid"
+                    scrollbar = false,
+                }),
+                documentation = cmp.config.window.bordered({
+                    border = "rounded",
+                    winhighlight = "Normal:CmpDocNormal",
+                }),
+            },
+        }
+        local server_list = { "pyright", "jsonls", "lua_ls", "rust_analyzer", "vtsls", "tailwindcss", "ruff", "eslint" }
+        local default_server = { "jsonls", "rust_analyzer" }
         --conform setup
         require("conform").setup({
             formatters_by_ft = {
-                javascript = { "prettier", lsp_format = "fallback" },
-                typescript = { "prettier", lsp_format = "fallback" },
-                json = { "prettier", lsp_format = "fallback" }
+                python = { "ruff_format", "ruff_fix" },
+                javascript = { "prettier" },
+                typescript = { "prettier" },
+                json = { "prettier" },
+                javascriptreact = { "prettier" },
+                typescriptreact = { "prettier" },
             },
             format_on_save = {
                 -- These options will be passed to conform.format()
@@ -54,6 +82,16 @@ return {
                     diagnostics = {
                         globals = { "vim" },
                     },
+                    workspace = {
+                        library = {
+                            vim.fn.expand("$VIMRUNTIME/lua"),
+                            vim.fn.stdpath("config") .. "/lua",
+                        },
+                        checkThirdParty = false,
+                    },
+                    runtime = {
+                        version = 'LuaJIT',
+                    },
                 }
             }
         })
@@ -73,6 +111,59 @@ return {
                 "heex",
             },
         })
+        --pywright
+        vim.lsp.config('pyright', {
+            capabilities = capabilities,
+            settings = {
+                pyright = {
+                    disableOrganizeImports = true,
+                },
+                python = {
+                    analysis = {
+                        typeCheckingMode = "standard",
+                        autoSearchPaths = true,
+                        useLibraryCodeForTypes = true,
+                        diagnosticMode = "openFilesOnly",
+                    },
+
+                },
+            },
+        })
+        -- ruff
+        vim.lsp.config('ruff', {
+            capabilities = capabilities,
+            root_markers = { "pyproject.toml", "ruff.toml", ".ruff.toml", ".git" },
+            on_attach = function(client)
+                -- disable hover
+                client.server_capabilities.hoverProvider = false
+                client.server_capabilities.documentFormattingProvider = false
+            end,
+        })
+        --es lint
+        vim.lsp.config('eslint', {
+            capabilities = capabilities,
+            filetypes = {
+                "javascript",
+                "typescript",
+                "javascriptreact",
+                "typescriptreact",
+            },
+            on_attach = function(client)
+                -- Kill formatting capability so it never touches your code layout
+                client.server_capabilities.documentFormattingProvider = false
+                client.server_capabilities.documentRangeFormattingProvider = false
+            end,
+        })
+        vim.lsp.config('vtsls', {
+            capabilities = capabilities,
+            filetypes = {
+                "javascript",
+                "typescript",
+                "javascriptreact",
+                "typescriptreact",
+            },
+        })
+
         --default configs for other servers
         for _, server in ipairs(default_server) do
             vim.lsp.config(server, {
