@@ -1,6 +1,6 @@
 vim.g.mapleader = " "
 --to get back into the file tree
-vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
+vim.keymap.set("n", "<leader>pv", "<cmd>Oil<CR>")
 --paste after selection in visual mode without ruining the buffer
 vim.keymap.set("x", "<leader>p", [["_dP]])
 --copy into clipboard using motions
