@@ -5,6 +5,7 @@ local state = {
         win = -1
     }
 }
+--creating a floating terminal
 local function create_float(opts)
     opts = opts or {}
     --state full buffer
@@ -60,7 +61,7 @@ local function create_float(opts)
     return { buf = buf, win = win }
 end
 
-
+--function to toggle and create the terminal
 local function toggleterminal()
     if not vim.api.nvim_win_is_valid(state.floating.win) then
         state.floating = create_float(state.floating)
