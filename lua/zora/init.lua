@@ -1,6 +1,7 @@
 require("zora.set")
 require("zora.remap")
 require("zora.lazy_init")
+require("zora.floaterminal")
 --create an autocmd group to make life easy
 local augroup = vim.api.nvim_create_augroup
 local ZoraGroup = augroup('ZoraGroup ', {})
