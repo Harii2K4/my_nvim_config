@@ -67,27 +67,27 @@ vim.filetype.add({
         ["%.env%.[%w_.-]+"] = "sh", -- Fallback: ANY file starting with .env. gets 'sh'
     },
 })
---for respecting git ignore files
---check if get ignored
-local function is_git_ignored(filepath)
-    -- Use 'git check-ignore' command
-    vim.fn.system("git check-ignore -q " .. vim.fn.shellescape(filepath))
-    -- check the exit code
-    return vim.v.shell_error == 0
-end
-
--- 2. Autocommand to run the check on file open
-vim.api.nvim_create_autocmd({ "BufEnter" }, {
-    group = vim.api.nvim_create_augroup("WindsurfSecretsBlocker", { clear = true }),
-    callback = function()
-        local filepath = vim.fn.expand("%:p")
-
-        -- Only check if it's a real file and not empty
-        if filepath ~= "" and is_git_ignored(filepath) then
-            vim.cmd("Codeium Toggle")
-            vim.notify("File is in .gitignore")
-        end
-    end,
-})
+-- --for respecting git ignore files
+-- --check if get ignored
+-- local function is_git_ignored(filepath)
+--     -- Use 'git check-ignore' command
+--     vim.fn.system("git check-ignore -q " .. vim.fn.shellescape(filepath))
+--     -- check the exit code
+--     return vim.v.shell_error == 0
+-- end
+--
+-- -- 2. Autocommand to run the check on file open
+-- vim.api.nvim_create_autocmd({ "BufEnter" }, {
+--     group = vim.api.nvim_create_augroup("WindsurfSecretsBlocker", { clear = true }),
+--     callback = function()
+--         local filepath = vim.fn.expand("%:p")
+--
+--         -- Only check if it's a real file and not empty
+--         if filepath ~= "" and is_git_ignored(filepath) then
+--             vim.cmd("ct")
+--             vim.notify("File is in .gitignore")
+--         end
+--     end,
+-- })
 --border for floating windows
 vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#7aa2f7' })
