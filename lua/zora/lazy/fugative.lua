@@ -31,7 +31,7 @@ return {
         })
         vim.cmd([[cab gl Git log --all --graph --decorate]])
         -- --for diffs global
-        -- vim.keymap.set("n", "<leader>gu", "<cmd>diffget //2<CR>")
-        -- vim.keymap.set("n", "<leader>gh", "<cmd>diffget //3<CR>")
+        vim.keymap.set("n", "<leader>co", "<cmd>diffget //2<CR>")
+        vim.keymap.set("n", "<leader>ct", "<cmd>diffget //3<CR>")
     end
 }
