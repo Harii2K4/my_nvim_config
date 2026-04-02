@@ -75,7 +75,7 @@ return {
         --project files space+pf for search files
         vim.keymap.set('n', '<leader>pf', builtin.find_files, {})
         --get into the nvim config directory
-        vim.keymap.set('n', '<leader>en', function()
+        vim.keymap.set('n', '<leader>pc', function()
             builtin.find_files {
                 cwd = vim.fn.stdpath("config")
             }

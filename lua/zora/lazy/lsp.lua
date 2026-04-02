@@ -39,6 +39,26 @@ return {
                 }),
             },
         }
+        local cmp = require('cmp')
+
+        -- Setup for search commands (/ and ?)
+        cmp.setup.cmdline({ '/', '?' }, {
+            mapping = cmp.mapping.preset.cmdline(),
+            sources = {
+                { name = 'buffer' }
+            }
+        })
+
+        -- Setup for command mode (:)
+        cmp.setup.cmdline(':', {
+            mapping = cmp.mapping.preset.cmdline(),
+            sources = cmp.config.sources({
+                { name = 'path' }
+            }, {
+                { name = 'cmdline' }
+            }),
+            matching = { disallow_symbol_nonprefix_matching = false }
+        })
         local server_list = { "pyright", "jsonls", "lua_ls", "rust_analyzer", "vtsls", "tailwindcss", "ruff", "eslint" }
         local default_server = { "jsonls", "rust_analyzer" }
         --conform setup
