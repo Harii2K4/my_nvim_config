@@ -60,7 +60,7 @@ return {
             matching = { disallow_symbol_nonprefix_matching = false }
         })
         local server_list = { "pyright", "jsonls", "lua_ls", "rust_analyzer", "vtsls", "tailwindcss", "ruff", "eslint" }
-        local default_server = { "jsonls", "rust_analyzer" }
+        local default_server = { "jsonls", "rust_analyzer", "html" }
         --conform setup
         require("conform").setup({
             formatters_by_ft = {
