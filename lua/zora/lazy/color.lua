@@ -1,13 +1,64 @@
--- Helper function to apply colors + transparency
-local function ColorMyPencils()
-    vim.cmd.colorscheme("tokyonight")
-
+DEFAULT_THEME = "tokyonight"
+local function ColorMyPencils(theme)
     -- Transparent background
-    vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-    vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
-    vim.api.nvim_set_hl(0, "FloatBorder", { bg = "none" })
+    vim.api.nvim_set_hl(0, "Normal", { bg = "" })
+    vim.api.nvim_set_hl(0, "NormalFloat", { bg = "" })
+    if theme == "tokyonight" then
+        vim.cmd.colorscheme("tokyonight")
+        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#7aa2f7' })
+    elseif theme == "rose-pine" then
+        vim.cmd.colorscheme("rose-pine")
+        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#ea9a97' })
+    elseif theme == "rose-pine-moon" then
+        vim.cmd.colorscheme("rose-pine-moon")
+        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#eb6f92' })
+    elseif theme == "kanagawa-wave" then
+        vim.cmd.colorscheme("kanagawa-wave")
+        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#9CABCA' })
+    elseif theme == "kanagawa-dragon" then
+        vim.cmd.colorscheme("kanagawa-dragon")
+        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#7E9CD8' })
+    end
 end
 
+local function changeTheme()
+    vim.ui.select({ 'tokyonight', 'rose-pine', 'rose-pine-moon', 'kanagawa-dragon',
+        'kanagawa-wave' }, {
+        prompt = 'Choose Your Theme Boy:',
+        format_item = function(item)
+            return ('%s'):format(item)
+        end,
+    }, function(choice)
+        local file, _ = io.open(vim.fn.stdpath("data") .. "/currTheme.txt", "w")
+        if not file then
+            print("currTheme.txt not present when setting the theme")
+        else
+            file:write(choice)
+            ColorMyPencils(choice)
+        end
+    end)
+end
+vim.keymap.set("n", "<leader>cu", changeTheme)
+local function setDefaultTheme()
+    local file, err = io.open(vim.fn.stdpath("data") .. "/currTheme.txt", "r")
+    local theme = ""
+    if not file then
+        local newfile, _ = io.open(vim.fn.stdpath("data") .. "/currTheme.txt", "w")
+        if not newfile then
+            print("Could not create a file " .. err)
+        else
+            -- write the default theme
+            newfile:write(DEFAULT_THEME)
+            newfile:close()
+        end
+        theme = DEFAULT_THEME
+    else
+        theme = file:read("*a")
+        file:close()
+    end
+
+    ColorMyPencils(theme)
+end
 return {
     {
         "folke/tokyonight.nvim",
@@ -46,8 +97,42 @@ return {
                     hl.ColorColumn = { bg = c.bg_visual }
                 end,
             })
-
-            ColorMyPencils()
         end,
+    },
+    {
+        "rose-pine/neovim",
+        lazy = false,    -- load immediately
+        priority = 1000, -- load before all other plugins
+        config = function()
+            require("rose-pine").setup({
+                variant = "main",      -- auto, main, moon, or dawn
+                dark_variant = "main", -- main, moon, or dawn
+                dim_inactive_windows = false,
+                extend_background_behind_borders = true,
+
+                enable = {
+                    terminal = true,
+                    legacy_highlights = true, -- Improve compatibility for previous versions of Neovim
+                    migrations = true,        -- Handle deprecated options automatically
+                },
+
+                styles = {
+                    bold = true,
+                    italic = true,
+                    transparency = true,
+                },
+            })
+        end
+
+    },
+    {
+        "rebelot/kanagawa.nvim",
+        config = function()
+            require('kanagawa').setup({
+                transparent = true, -- do not set background color
+                theme = "dragon",   -- Load "wave" theme
+            })
+            setDefaultTheme()
+        end
     },
 }
