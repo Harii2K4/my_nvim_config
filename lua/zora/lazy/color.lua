@@ -1,8 +1,6 @@
 DEFAULT_THEME = "tokyonight"
 local function ColorMyPencils(theme)
     -- Transparent background
-    vim.api.nvim_set_hl(0, "Normal", { bg = "" })
-    vim.api.nvim_set_hl(0, "NormalFloat", { bg = "" })
     if theme == "tokyonight" then
         vim.cmd.colorscheme("tokyonight")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#7aa2f7' })
@@ -18,17 +16,38 @@ local function ColorMyPencils(theme)
     elseif theme == "kanagawa-dragon" then
         vim.cmd.colorscheme("kanagawa-dragon")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#7E9CD8' })
+    elseif theme == "zenwritten" then
+        vim.g.zenwritten = { transparent_background = true }
+        vim.cmd.colorscheme("zenwritten")
+        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#BBBBBB' })
+    elseif theme == "forestbones" then
+        vim.g.forestbones = { transparent_background = true }
+        vim.cmd.colorscheme("forestbones")
+        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#7FBBB3' })
+    elseif theme == "nordbones" then
+        vim.g.nordbones = { transparent_background = true }
+        vim.cmd.colorscheme("nordbones")
+        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#88C0D0' })
+    elseif theme == "zenburned" then
+        -- vim.g.zenburned = { transparent_background = true }
+        vim.cmd.colorscheme("zenburned")
+        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#E37170' })
     end
+    vim.api.nvim_set_hl(0, "Normal", { bg = "" })
+    vim.api.nvim_set_hl(0, "NormalFloat", { bg = "" })
 end
 
 local function changeTheme()
     vim.ui.select({ 'tokyonight', 'rose-pine', 'rose-pine-moon', 'kanagawa-dragon',
-        'kanagawa-wave' }, {
+        'kanagawa-wave', 'zenwritten', 'forestbones', 'nordbones', 'zenburned' }, {
         prompt = 'Choose Your Theme Boy:',
         format_item = function(item)
             return ('%s'):format(item)
         end,
     }, function(choice)
+        if choice == nil then
+            return
+        end
         local file, _ = io.open(vim.fn.stdpath("data") .. "/currTheme.txt", "w")
         if not file then
             print("currTheme.txt not present when setting the theme")
@@ -135,4 +154,17 @@ return {
             setDefaultTheme()
         end
     },
+    {
+        "zenbones-theme/zenbones.nvim",
+        -- Optionally install Lush. Allows for more configuration or extending the colorscheme
+        -- If you don't want to install lush, make sure to set g:zenbones_compat = 1
+        -- In Vim, compat mode is turned on as Lush only works in Neovim.
+        dependencies = "rktjmp/lush.nvim",
+        lazy = false,
+        priority = 1000,
+        -- you can set set configuration options here
+        config = function()
+            vim.g.zenburned = { transparent_background = true }
+        end
+    }
 }
