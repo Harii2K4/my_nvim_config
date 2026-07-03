@@ -4,9 +4,6 @@ local function ColorMyPencils(theme)
     if theme == "tokyonight" then
         vim.cmd.colorscheme("tokyonight")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#7aa2f7' })
-    elseif theme == "rose-pine" then
-        vim.cmd.colorscheme("rose-pine")
-        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#ea9a97' })
     elseif theme == "rose-pine-moon" then
         vim.cmd.colorscheme("rose-pine-moon")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#eb6f92' })
@@ -17,29 +14,28 @@ local function ColorMyPencils(theme)
         vim.cmd.colorscheme("kanagawa-dragon")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#7E9CD8' })
     elseif theme == "zenwritten" then
-        vim.g.zenwritten = { transparent_background = true }
         vim.cmd.colorscheme("zenwritten")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#BBBBBB' })
     elseif theme == "forestbones" then
-        vim.g.forestbones = { transparent_background = true }
         vim.cmd.colorscheme("forestbones")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#7FBBB3' })
     elseif theme == "nordbones" then
-        vim.g.nordbones = { transparent_background = true }
         vim.cmd.colorscheme("nordbones")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#88C0D0' })
     elseif theme == "zenburned" then
-        -- vim.g.zenburned = { transparent_background = true }
         vim.cmd.colorscheme("zenburned")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#E37170' })
+    elseif theme == "gruber" then
+        vim.cmd.colorscheme("gruber-darker")
+        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#96A6C8' })
     end
     vim.api.nvim_set_hl(0, "Normal", { bg = "" })
     vim.api.nvim_set_hl(0, "NormalFloat", { bg = "" })
 end
 
 local function changeTheme()
-    vim.ui.select({ 'tokyonight', 'rose-pine', 'rose-pine-moon', 'kanagawa-dragon',
-        'kanagawa-wave', 'zenwritten', 'forestbones', 'nordbones', 'zenburned' }, {
+    vim.ui.select({ 'tokyonight', 'rose-pine-moon', 'kanagawa-dragon',
+        'kanagawa-wave', 'zenwritten', 'forestbones', 'nordbones', 'zenburned', 'gruber' }, {
         prompt = 'Choose Your Theme Boy:',
         format_item = function(item)
             return ('%s'):format(item)
@@ -154,6 +150,7 @@ return {
             setDefaultTheme()
         end
     },
+    { "blazkowolf/gruber-darker.nvim" },
     {
         "zenbones-theme/zenbones.nvim",
         -- Optionally install Lush. Allows for more configuration or extending the colorscheme
@@ -165,6 +162,9 @@ return {
         -- you can set set configuration options here
         config = function()
             vim.g.zenburned = { transparent_background = true }
+            vim.g.nordbones = { transparent_background = true }
+            vim.g.forestbones = { transparent_background = true }
+            vim.g.zenwritten = { transparent_background = true }
         end
     }
 }
