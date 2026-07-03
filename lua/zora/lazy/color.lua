@@ -32,11 +32,21 @@ local function ColorMyPencils(theme)
     vim.api.nvim_set_hl(0, "Normal", { bg = "" })
     vim.api.nvim_set_hl(0, "NormalFloat", { bg = "" })
 end
+local function getCurrTheme()
+    local file, err = io.open(vim.fn.stdpath("data") .. "/currTheme.txt", "r")
+    local theme = ""
+    if not file or file == nil then
+        return DEFAULT_THEME
+    end
+    theme = file:read("*a")
+    file:close()
+    return theme
+end
 
 local function changeTheme()
     vim.ui.select({ 'tokyonight', 'rose-pine-moon', 'kanagawa-dragon',
         'kanagawa-wave', 'zenwritten', 'forestbones', 'nordbones', 'zenburned', 'gruber' }, {
-        prompt = 'Choose Your Theme Boy:',
+        prompt = 'Choose Your Theme Boy:(' .. getCurrTheme() .. ')',
         format_item = function(item)
             return ('%s'):format(item)
         end,
@@ -49,6 +59,7 @@ local function changeTheme()
             print("currTheme.txt not present when setting the theme")
         else
             file:write(choice)
+            file:close()
             ColorMyPencils(choice)
         end
     end)
@@ -147,7 +158,6 @@ return {
                 transparent = true, -- do not set background color
                 theme = "dragon",   -- Load "wave" theme
             })
-            setDefaultTheme()
         end
     },
     { "blazkowolf/gruber-darker.nvim" },
@@ -165,6 +175,7 @@ return {
             vim.g.nordbones = { transparent_background = true }
             vim.g.forestbones = { transparent_background = true }
             vim.g.zenwritten = { transparent_background = true }
+            setDefaultTheme()
         end
     }
 }
