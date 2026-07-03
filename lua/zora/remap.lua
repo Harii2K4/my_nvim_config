@@ -43,3 +43,9 @@ vim.keymap.set("n", "<M-i>", "<C-i>")
 --using for moving along the quicfix list
 vim.keymap.set("n", "<M-p>", "<cmd>cprev<CR>")
 vim.keymap.set("n", "<M-n>", "<cmd>cnext<CR>")
+
+--resizing the split windows
+vim.keymap.set("n", "<S-left>", "<C-w><")
+vim.keymap.set("n", "<S-right>", "<C-w>>")
+vim.keymap.set("n", "<S-up>", "<C-w>+")
+vim.keymap.set("n", "<S-down>", "<C-w>-")
