@@ -1,12 +1,14 @@
 return {
     'windwp/nvim-autopairs',
     event = "InsertEnter",
-    -- config = true,
     opts = {
         --to insert closing in insert mode
         fast_wrap = {
             map = "<M-w>",
         }
+    },
+    dependencies = {
+        "hrsh7th/nvim-cmp",
     },
     config = function(_, opts)
         local autopairs = require("nvim-autopairs")
