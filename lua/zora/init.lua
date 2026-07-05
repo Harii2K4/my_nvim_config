@@ -89,3 +89,21 @@ vim.filetype.add({
 --         end
 --     end,
 -- })
+--
+
+--final solves the stupid indentation issues i keep having in js and ts
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = {
+        "javascript",
+        "javascriptreact",
+        "typescript",
+        "typescriptreact",
+        "html"
+    },
+    callback = function()
+        vim.opt_local.autoindent = true
+        vim.opt_local.smartindent = true
+        vim.opt_local.cindent = true
+        vim.opt_local.indentexpr = ""
+    end,
+})

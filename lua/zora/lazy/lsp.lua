@@ -59,7 +59,8 @@ return {
             }),
             matching = { disallow_symbol_nonprefix_matching = false }
         })
-        local server_list = { "pyright", "jsonls", "lua_ls", "rust_analyzer", "vtsls", "tailwindcss", "ruff", "eslint" }
+        local server_list = { "pyright", "jsonls", "lua_ls", "rust_analyzer", "vtsls", "tailwindcss", "ruff", "eslint",
+            "html", "cssls" }
         local default_server = { "jsonls", "rust_analyzer", "html", "cssls" }
         --conform setup
         require("conform").setup({
