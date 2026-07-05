@@ -59,8 +59,8 @@ return {
             }),
             matching = { disallow_symbol_nonprefix_matching = false }
         })
-        local server_list = { "pyright", "jsonls", "lua_ls", "rust_analyzer", "vtsls", "tailwindcss", "ruff", "eslint",
-            "html", "cssls" }
+        local server_list = { "pyright", "jsonls", "lua_ls", "rust_analyzer", "vtsls",
+            "tailwindcss", "ruff", "eslint", "html", "cssls" }
         local default_server = { "jsonls", "rust_analyzer", "html", "cssls" }
         --conform setup
         require("conform").setup({
@@ -193,13 +193,11 @@ return {
         end
         --mason setup
         require("mason").setup {
-            opts = {
-                ui = {
-                    icons = {
-                        package_installed = "✓",
-                        package_pending = "➜",
-                        package_uninstalled = "✗"
-                    }
+            ui = {
+                icons = {
+                    package_installed = "✓",
+                    package_pending = "➜",
+                    package_uninstalled = "✗"
                 }
             }
         }
@@ -215,7 +213,8 @@ return {
                 ['<C-p>'] = cmp.mapping.select_prev_item(cmp_select),
                 ['<C-n>'] = cmp.mapping.select_next_item(cmp_select),
                 ['<C-Space>'] = cmp.mapping.complete(),
-                -- Accept currently selected item. Set `select` to `false` to only confirm explicitly selected items.
+                -- Accept currently selected item. Set `select` to `false` to only confirm explicitly
+                -- selected items.
                 ['<CR>'] = cmp.mapping.confirm({ select = true }),
             }),
             sources = cmp.config.sources({
@@ -223,6 +222,12 @@ return {
             }, {
                 { name = 'buffer' },
             }),
+            snippet = {
+                -- REQUIRED - you must specify a snippet engine
+                expand = function(args)
+                    require('luasnip').lsp_expand(args.body) -- For `luasnip` users.
+                end,
+            },
         })
         --cmp setup for snacks
         cmp.setup.filetype({ "snacks_input" }, {
@@ -230,10 +235,6 @@ return {
                 { name = 'buffer' }, -- Allows autocompletion of words from your open files
             }),
         })
-        --enable the servers
-        for _, server in ipairs(server_list) do
-            vim.lsp.enable(server)
-        end
         --the vim diagnostic config for floating window
         vim.diagnostic.config({
             virtual_text = {
