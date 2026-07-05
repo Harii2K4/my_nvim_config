@@ -1,4 +1,6 @@
---for git commands and remaps
+--Used for staging,commiting and pushing to a git repo
+--Also used to sort out 3 way merge commits
+--
 return {
     "tpope/vim-fugitive",
     config = function()
