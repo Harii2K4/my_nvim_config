@@ -7,12 +7,6 @@ local function ColorMyPencils(theme)
     elseif theme == "rose-pine-moon" then
         vim.cmd.colorscheme("rose-pine-moon")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#eb6f92' })
-    elseif theme == "kanagawa-wave" then
-        vim.cmd.colorscheme("kanagawa-wave")
-        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#9CABCA' })
-    elseif theme == "kanagawa-dragon" then
-        vim.cmd.colorscheme("kanagawa-dragon")
-        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#7E9CD8' })
     elseif theme == "zenwritten" then
         vim.cmd.colorscheme("zenwritten")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#BBBBBB' })
@@ -44,8 +38,8 @@ local function getCurrTheme()
 end
 
 local function changeTheme()
-    vim.ui.select({ 'tokyonight', 'rose-pine-moon', 'kanagawa-dragon',
-        'kanagawa-wave', 'zenwritten', 'forestbones', 'nordbones', 'zenburned', 'gruber' }, {
+    vim.ui.select({ 'tokyonight', 'rose-pine-moon'
+    , 'zenwritten', 'forestbones', 'nordbones', 'zenburned', 'gruber' }, {
         prompt = 'Choose Your Theme Boy:(' .. getCurrTheme() .. ')',
         format_item = function(item)
             return ('%s'):format(item)
@@ -150,15 +144,6 @@ return {
             })
         end
 
-    },
-    {
-        "rebelot/kanagawa.nvim",
-        config = function()
-            require('kanagawa').setup({
-                transparent = true, -- do not set background color
-                theme = "dragon",   -- Load "wave" theme
-            })
-        end
     },
     { "blazkowolf/gruber-darker.nvim" },
     {
