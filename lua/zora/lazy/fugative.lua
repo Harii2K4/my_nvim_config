@@ -21,12 +21,11 @@ return {
                     vim.cmd.Git('push')
                 end, opts)
 
-                -- rebase always
-                vim.keymap.set("n", "<leader>P", function()
-                    vim.cmd.Git({ 'pull', '--rebase' })
-                end, opts)
-                --for intial commits
-                vim.keymap.set("n", "<leader>t", ":Git push -u origin ", opts);
+                vim.keymap.set("n", "<leader>t", ":Git push -u origin ",
+                    vim.tbl_extend("force", opts, {
+                        desc = "Push and set upstream",
+                    })
+                )
             end,
         })
         vim.cmd([[cab gl Git log --all --graph --decorate]])

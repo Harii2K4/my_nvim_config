@@ -13,6 +13,7 @@ return {
         "folke/snacks.nvim",
         "onsails/lspkind.nvim"
     },
+
     config = function()
         local cmp = require("cmp")
         local lspkind = require('lspkind')
@@ -39,7 +40,6 @@ return {
                 }),
             },
         }
-        local cmp = require('cmp')
 
         -- Setup for search commands (/ and ?)
         cmp.setup.cmdline({ '/', '?' }, {
@@ -246,7 +246,7 @@ return {
                 focusable = false,
                 style = "minimal",
                 border = "rounded",
-                source = "always",
+                source = true,
                 header = "",
                 prefix = "",
             },
