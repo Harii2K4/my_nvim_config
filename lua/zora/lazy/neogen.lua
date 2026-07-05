@@ -1,26 +1,57 @@
 return {
     "danymat/neogen",
     version = "*",
+
     dependencies = {
         "nvim-treesitter/nvim-treesitter",
-        "L3MON4D3/LuaSnip",
     },
-    config = function()
-        require('neogen').setup {
-            enabled = true,
-            languages = {
-                python = {
-                    template = {
-                        annotation_convention = "google_docstrings"
-                    }
+
+    opts = {
+        input_after_comment = true,
+
+        -- Important for Neogen's own jump system
+        snippet_engine = "luasnip",
+        enable_placeholders = true,
+
+        languages = {
+            python = {
+                template = {
+                    annotation_convention = "google_docstrings",
                 },
             },
-            input_after_comment = true, -- (default: true) automatic jump (with insert mode) on inserted annotation
-            { snippet_engine = "luasnip" }
-        }
-        local opts = { noremap = true, silent = false }
-        --generate doc
-        vim.api.nvim_set_keymap("n", "<Leader>nf", ":lua require('neogen').generate()<CR>", opts)
-        --move between annotions in the doc
-    end
+        },
+    },
+
+    keys = {
+        {
+            "<leader>nf",
+            function()
+                require("neogen").generate({ type = "func" })
+            end,
+            desc = "Generate function documentation",
+        },
+        {
+            "<leader>nc",
+            function()
+                require("neogen").generate({ type = "class" })
+            end,
+            desc = "Generate class documentation",
+        },
+        -- {
+        --     "<C-l>",
+        --     function()
+        --         require("neogen").jump_next()
+        --     end,
+        --     mode = "i",
+        --     desc = "Next Neogen field",
+        -- },
+        -- {
+        --     "<C-h>",
+        --     function()
+        --         require("neogen").jump_prev()
+        --     end,
+        --     mode = "i",
+        --     desc = "Previous Neogen field",
+        -- },
+    },
 }
