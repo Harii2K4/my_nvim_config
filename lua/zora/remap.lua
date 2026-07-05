@@ -14,10 +14,6 @@ vim.keymap.set({ "n", "v" }, "<leader>d", "\"_d")
 vim.keymap.set("n", "<leader>dd", "\"_dd")
 --deletes the whole buffer and enters insert mode
 vim.keymap.set("n", "<leader>da", "ggVGc")
---fun one when bored
-vim.keymap.set("n", "<leader>ca", function()
-    require("cellular-automaton").start_animation("make_it_rain")
-end)
 
 --for moving from vertical to horizontal while keeping the cursor
 vim.keymap.set("n", "J", "mzJ`z")
