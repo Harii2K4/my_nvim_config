@@ -40,6 +40,7 @@ vim.keymap.set("n", "<M-i>", "<C-i>")
 vim.keymap.set("n", "<M-p>", "<cmd>cprev<CR>")
 vim.keymap.set("n", "<M-n>", "<cmd>cnext<CR>")
 
+
 --resizing the split windows
 vim.keymap.set("n", "<S-left>", "<C-w><")
 vim.keymap.set("n", "<S-right>", "<C-w>>")

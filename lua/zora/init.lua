@@ -107,3 +107,16 @@ vim.api.nvim_create_autocmd("FileType", {
         vim.opt_local.indentexpr = ""
     end,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "python",
+    callback = function(args)
+        vim.keymap.set("n", "<M-x>", function()
+            vim.cmd("belowright split")
+            vim.cmd("terminal python -i " .. vim.fn.shellescape(vim.fn.expand("%:p")))
+        end, {
+            buffer = args.buf,
+            desc = "Run current Python file in REPL",
+        })
+    end,
+})
