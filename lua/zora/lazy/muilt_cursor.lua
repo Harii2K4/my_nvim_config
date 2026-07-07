@@ -11,8 +11,15 @@
 --     in cursor mode commands work as they would in normal mode
 --     in extend mode commands work as they would in visual mode
 --     press Tab to switch between «cursor» and «extend» mode
-
 return {
     "mg979/vim-visual-multi",
 
+    init = function()
+        vim.g.VM_maps = vim.tbl_extend("force", vim.g.VM_maps or {}, {
+            ["Select h"] = "",
+            ["Select l"] = "",
+            ["Select j"] = "",
+            ["Select k"] = "",
+        })
+    end,
 }
