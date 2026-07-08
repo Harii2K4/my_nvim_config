@@ -88,7 +88,7 @@ return {
             builtin.grep_string({ search = word })
         end)
         --also to search word but takes the word up until space
-        vim.keymap.set('n', '<leader>pls', function()
+        vim.keymap.set('n', '<leader>pWs', function()
             local word = vim.fn.expand("<cWORD>")
             builtin.grep_string({ search = word })
         end)

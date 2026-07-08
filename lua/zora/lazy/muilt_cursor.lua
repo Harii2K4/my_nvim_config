@@ -16,10 +16,8 @@ return {
 
     init = function()
         vim.g.VM_maps = vim.tbl_extend("force", vim.g.VM_maps or {}, {
-            ["Select h"] = "",
-            ["Select l"] = "",
-            ["Select j"] = "",
-            ["Select k"] = "",
+            ["Select h"] = "<leader>H",
+            ["Select l"] = "<leader>L",
         })
     end,
 }
