@@ -98,7 +98,8 @@ vim.api.nvim_create_autocmd("FileType", {
         "javascriptreact",
         "typescript",
         "typescriptreact",
-        "html"
+        "html",
+        "c"
     },
     callback = function()
         vim.opt_local.autoindent = true
