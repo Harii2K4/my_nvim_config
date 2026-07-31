@@ -22,6 +22,9 @@ local function ColorMyPencils(theme)
     elseif theme == "gruber" then
         vim.cmd.colorscheme("gruber-darker")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#96A6C8' })
+    elseif theme == "gruvbox" then
+        vim.cmd.colorscheme("gruvbox")
+        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#E37170' })
     end
     vim.api.nvim_set_hl(0, "Normal", { bg = "" })
     vim.api.nvim_set_hl(0, "NormalFloat", { bg = "" })
@@ -39,7 +42,7 @@ end
 
 local function changeTheme()
     vim.ui.select({ 'tokyonight', 'rose-pine-moon'
-    , 'zenwritten', 'forestbones', 'nordbones', 'zenburned', 'gruber' }, {
+    , 'zenwritten', 'forestbones', 'nordbones', 'zenburned', 'gruber', 'gruvbox' }, {
         prompt = 'Choose Your Theme Boy:(' .. getCurrTheme() .. ')',
         format_item = function(item)
             return ('%s'):format(item)
@@ -160,6 +163,36 @@ return {
             vim.g.nordbones = { transparent_background = true }
             vim.g.forestbones = { transparent_background = true }
             vim.g.zenwritten = { transparent_background = true }
+        end
+    },
+    {
+        "ellisonleao/gruvbox.nvim",
+        priority = 1000,
+        config = function()
+            -- Default options:
+            require("gruvbox").setup({
+                terminal_colors = true, -- add neovim terminal colors
+                undercurl = true,
+                underline = true,
+                bold = true,
+                italic = {
+                    strings = true,
+                    emphasis = true,
+                    comments = true,
+                    operators = false,
+                    folds = true,
+                },
+                strikethrough = true,
+                invert_selection = false,
+                invert_signs = false,
+                invert_tabline = false,
+                inverse = true, -- invert background for search, diffs, statuslines and errors
+                contrast = "",  -- can be "hard", "soft" or empty string
+                palette_overrides = {},
+                overrides = {},
+                dim_inactive = false,
+                transparent_mode = true,
+            })
             setDefaultTheme()
         end
     }
