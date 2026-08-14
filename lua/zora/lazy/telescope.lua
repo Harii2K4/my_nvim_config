@@ -16,13 +16,11 @@ return {
                     i = { ["<C-t>"] = add_to_trouble },
                 },
                 file_ignore_patterns = {
-                    "venv/",
+                    ".git/",
                     "__pycache__/",
-                    "env/",
-                    ".venv/",
-                    "*/venv/*",
-                    "*/.venv/*",
-                    -- Add other patterns as needed
+                    "node_modules/",
+                    "venv/",
+                    ".venv/"
                 },
                 extensions = {
                     fzf = {}
@@ -73,15 +71,17 @@ return {
         end
         ---keymaps
         --project files space+pf for search files
-        vim.keymap.set('n', '<leader>pf', builtin.find_files, {})
+        vim.keymap.set('n', '<leader>pf', function()
+            builtin.find_files({ no_ignore = true, hidden = true })
+        end, {})
+        --to search git files
+        vim.keymap.set('n', '<leader>pg', builtin.git_files, {})
         --get into the nvim config directory
         vim.keymap.set('n', '<leader>pc', function()
             builtin.find_files {
                 cwd = vim.fn.stdpath("config")
             }
         end, {})
-        --ctrl + p to search git files
-        vim.keymap.set('n', '<C-p>', builtin.git_files, {})
         -- the word under the cursor
         vim.keymap.set('n', '<leader>pws', function()
             local word = vim.fn.expand("<cword>")
@@ -96,9 +96,5 @@ return {
         vim.keymap.set('n', '<leader>ps', live_multigrep, { desc = 'Telescope live multigrep' })
         --to search in the --help
         vim.keymap.set('n', '<leader>vh', builtin.help_tags, {})
-        --for all gitignored files in the project
-        vim.keymap.set("n", "<leader>ff", function()
-            builtin.find_files({ no_ignore = true })
-        end, { desc = "Find files (including ignored)" })
     end
 }
