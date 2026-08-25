@@ -46,3 +46,5 @@ vim.keymap.set("n", "<S-left>", "<C-w><")
 vim.keymap.set("n", "<S-right>", "<C-w>>")
 vim.keymap.set("n", "<S-up>", "<C-w>+")
 vim.keymap.set("n", "<S-down>", "<C-w>-")
+
+vim.keymap.set("n", "<leader>cd", ":cd %:p:h<cr>:pwd<cr>")
