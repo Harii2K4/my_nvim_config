@@ -14,25 +14,27 @@ vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><
 vim.keymap.set("x", "<leader>s", function()
     local first_line = vim.fn.line("'<")
     local last_line = vim.fn.line("'>")
-    local ok, search = pcall(vim.fn.input, "Replace: ")
 
-    if not ok or search == "" then
-        return
-    end
+    vim.ui.input({ prompt = "Replace: " }, function(search)
+        if not search or search == "" then
+            return
+        end
 
-    local replacement_ok, replacement = pcall(vim.fn.input, "Replace with: ")
-    if not replacement_ok then
-        return
-    end
+        vim.ui.input({ prompt = "Replace with: " }, function(replacement)
+            if replacement == nil then
+                return
+            end
 
-    local pattern = "\\V" .. vim.fn.escape(search, "\\/")
-    local escaped_replacement = vim.fn.escape(replacement, "\\/&")
-    vim.cmd(("%d,%ds/\\%%V%s/%s/gI"):format(
-        first_line,
-        last_line,
-        pattern,
-        escaped_replacement
-    ))
+            local pattern = "\\V" .. vim.fn.escape(search, "\\/")
+            local escaped_replacement = vim.fn.escape(replacement, "\\/&")
+            vim.cmd(("%d,%ds/\\%%V%s/%s/gI"):format(
+                first_line,
+                last_line,
+                pattern,
+                escaped_replacement
+            ))
+        end)
+    end)
 end, { desc = "Replace text in visual selection" })
 --deletes without replacing the buffer
 vim.keymap.set({ "n", "v" }, "<leader>d", "\"_d")
