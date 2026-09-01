@@ -52,6 +52,10 @@ vim.keymap.set("n", "=ap", "ma=ap'a")
 
 -- Remap Alt+w to behave like Ctrl+w
 vim.keymap.set("n", "<M-w>", "<C-w>", { noremap = true, silent = true })
+--jump to a tab with Alt+1 through Alt+9
+for tab = 1, 9 do
+    vim.keymap.set("n", "<M-" .. tab .. ">", tab .. "gt", { silent = true })
+end
 --centre the line you jump to using page down and up
 vim.keymap.set("n", "<M-d>", "<C-d>zz")
 vim.keymap.set("n", "<M-u>", "<C-u>zz")
