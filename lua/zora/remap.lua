@@ -79,3 +79,11 @@ vim.keymap.set("n", "<S-up>", "<C-w>+")
 vim.keymap.set("n", "<S-down>", "<C-w>-")
 
 vim.keymap.set("n", "<leader>cd", ":cd %:p:h<cr>:pwd<cr>")
+
+vim.keymap.set("c", "<C-a>", "<HOME>", { noremap = true })
+vim.keymap.set("c", "<C-k>", function()
+    local line = vim.fn.getcmdline();
+    local pos = vim.fn.getcmdpos();
+
+    vim.fn.setcmdline(line:sub(1, pos - 1))
+end, { noremap = true })
