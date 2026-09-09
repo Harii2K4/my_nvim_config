@@ -5,8 +5,6 @@ vim.keymap.set("n", "<leader>pv", "<cmd>Oil<CR>")
 vim.keymap.set("x", "<leader>p", [["_dP]])
 --copy into clipboard using motions
 vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
---copy line to clipboard
-vim.keymap.set("n", "<leader>Y", [["+Y]])
 --search and replace word
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
@@ -38,7 +36,6 @@ vim.keymap.set("x", "<leader>s", function()
 end, { desc = "Replace text in visual selection" })
 --deletes without replacing the buffer
 vim.keymap.set({ "n", "v" }, "<leader>d", "\"_d")
-vim.keymap.set("n", "<leader>dd", "\"_dd")
 --deletes the whole buffer and enters insert mode
 vim.keymap.set("n", "<leader>da", "ggVGc")
 
