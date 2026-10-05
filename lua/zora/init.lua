@@ -90,7 +90,6 @@ vim.filetype.add({
 --     end,
 -- })
 --
-
 --final solves the stupid indentation issues i keep having in js and ts
 vim.api.nvim_create_autocmd("FileType", {
     pattern = {
@@ -109,15 +108,55 @@ vim.api.nvim_create_autocmd("FileType", {
     end,
 })
 
+-- Run current file in the REPL for its filetype
+-- runner: which JS runtime to use ("node" or "bun")
+local function repl_cmd(runner)
+    local ft = vim.bo.filetype
+    if ft == "python" then
+        return "python -i "
+    elseif ft == "javascript" or ft == "javascriptreact" or ft == "typescript" or ft == "typescriptreact" then
+        if runner == "bun" then
+            return "bun "
+        end
+        return "node "
+    else
+        return nil
+    end
+end
+
+-- open a terminal running the file, `full` = take the whole window height
+local function run_in_repl(runner, full)
+    local cmd = repl_cmd(runner)
+    if not cmd then
+        vim.notify("No REPL configured for filetype: " .. vim.bo.filetype, vim.log.levels.WARN)
+        return
+    end
+    vim.cmd("belowright split")
+    vim.cmd("terminal " .. cmd .. vim.fn.shellescape(vim.fn.expand("%:p")))
+    if full then
+        vim.cmd("resize " .. vim.o.lines)
+    end
+end
+
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = "python",
+    pattern = { "python", "javascript", "javascriptreact", "typescript", "typescriptreact" },
     callback = function(args)
-        vim.keymap.set("n", "<M-x>", function()
-            vim.cmd("belowright split")
-            vim.cmd("terminal python -i " .. vim.fn.shellescape(vim.fn.expand("%:p")))
-        end, {
+        vim.keymap.set("n", "<leader>or", function() run_in_repl("node", false) end, {
             buffer = args.buf,
-            desc = "Run current Python file in REPL",
+            desc = "Run current file in REPL with node (split)",
+        })
+        vim.keymap.set("n", "<leader>oR", function() run_in_repl("node", true) end, {
+            buffer = args.buf,
+            desc = "Run current file in REPL with node (full screen)",
+        })
+        -- same thing with bun
+        vim.keymap.set("n", "<leader>ob", function() run_in_repl("bun", false) end, {
+            buffer = args.buf,
+            desc = "Run current file in REPL with bun (split)",
+        })
+        vim.keymap.set("n", "<leader>oB", function() run_in_repl("bun", true) end, {
+            buffer = args.buf,
+            desc = "Run current file in REPL with bun (full screen)",
         })
     end,
 })
