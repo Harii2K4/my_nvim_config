@@ -1,15 +1,18 @@
 DEFAULT_THEME = "tokyonight"
 local function ColorMyPencils(theme)
     -- Transparent background
-    if theme == "tokyonight" then
+    if theme == "tokyonight(dark)" then
         vim.cmd.colorscheme("tokyonight")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#7aa2f7' })
-    elseif theme == "rose-pine-moon" then
+    elseif theme == "tokyonight-day(light)" then
+        vim.cmd.colorscheme("tokyonight-day")
+        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#eb6f92' })
+    elseif theme == "rose-pine-moon(dark)" then
         vim.cmd.colorscheme("rose-pine-moon")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#eb6f92' })
-    elseif theme == "zenwritten" then
-        vim.cmd.colorscheme("zenwritten")
-        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#BBBBBB' })
+    elseif theme == "rose-pine-dawn(light)" then
+        vim.cmd.colorscheme("rose-pine-dawn")
+        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#eb6f92' })
     elseif theme == "forestbones" then
         vim.cmd.colorscheme("forestbones")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#7FBBB3' })
@@ -41,8 +44,8 @@ local function getCurrTheme()
 end
 
 local function changeTheme()
-    vim.ui.select({ 'tokyonight', 'rose-pine-moon'
-    , 'zenwritten', 'forestbones', 'nordbones', 'zenburned', 'gruber', 'gruvbox' }, {
+    vim.ui.select({ 'tokyonight(dark)', 'tokyonight-day(light)', 'rose-pine-moon(dark)', 'rose-pine-dawn(light)'
+    , 'forestbones', 'nordbones', 'zenburned', 'gruber', 'gruvbox' }, {
         prompt = 'Choose Your Theme Boy:(' .. getCurrTheme() .. ')',
         format_item = function(item)
             return ('%s'):format(item)
