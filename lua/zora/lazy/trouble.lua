@@ -5,35 +5,35 @@ return {
     cmd = "Trouble",
     keys = {
         {
-            "<leader>tt",
+            "<leader>td",
             "<cmd>Trouble diagnostics toggle<cr>",
             desc = "Diagnostics (Trouble)",
-        },
-        {
-            "<leader>t",
-            "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
-            desc = "Current buffer Diagnostics (Trouble)",
         },
         {
             "<leader>ts",
             "<cmd>Trouble symbols toggle focus=false<cr>",
             desc = "Symbols (Trouble)",
         },
+        -- {
+        --     "<leader>t",
+        --     "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
+        --     desc = "Current buffer Diagnostics (Trouble)",
+        -- },
+        -- {
+        --     "<leader>te",
+        --     "<cmd>Trouble diagnostics toggle  filter.buf=0 filter.severity = vim.diagnostic.severity.ERROR <cr>",
+        --     desc = "for providing only errors for current file",
+        -- },
         {
             "<leader>te",
-            "<cmd>Trouble diagnostics toggle  filter.buf=0 filter.severity = vim.diagnostic.severity.ERROR <cr>",
-            desc = "for providing only errors for current file",
-        },
-        {
-            "<leader>tte",
             "<cmd>Trouble diagnostics toggle filter.severity = vim.diagnostic.severity.ERROR <cr>",
             desc = "for providing only errors for workspace",
         },
-        vim.keymap.set("n", "]t", function()
+        vim.keymap.set("n", "]d", function()
             require("trouble").next({ skip_groups = true, jump = true });
         end),
 
-        vim.keymap.set("n", "[t", function()
+        vim.keymap.set("n", "[d", function()
             require("trouble").prev({ skip_groups = true, jump = true });
         end),
     },
