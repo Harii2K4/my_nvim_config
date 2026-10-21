@@ -14,19 +14,25 @@ return {
 
         -- Install required parsers
         ts.install({
-            "vimdoc",
-            "javascript",
-            "typescript",
-            "c",
-            "lua",
-            "rust",
-            "jsdoc",
-            "bash",
-            "python",
-            "json",
-            "markdown", "markdown_inline", "html", "latex", "typst", "yaml",
-            "nu"
-
+            -- web
+            "html", "css", "scss", "javascript", "typescript", "tsx", "jsdoc",
+            "json", "json5", "vue", "svelte", "graphql",
+            -- python
+            "python", "requirements",
+            -- lua / nvim
+            "lua", "luadoc", "luap", "vim", "vimdoc", "query",
+            -- systems
+            "rust", "c", "cpp", "make", "cmake",
+            -- shell (also used for .env files, they are set to sh)
+            "bash", "nu",
+            -- docs
+            "markdown", "markdown_inline", "latex", "typst",
+            -- config / data
+            "yaml", "toml", "ini", "xml", "csv", "dockerfile", "sql", "ssh_config",
+            -- git
+            "diff", "gitcommit", "git_config", "git_rebase", "gitignore", "gitattributes",
+            -- injected inside other languages (regex literals, printf format strings)
+            "regex", "printf",
         })
         -- Highlighting (Neovim-native)
         vim.api.nvim_create_autocmd("FileType", {
