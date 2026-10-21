@@ -25,7 +25,7 @@ return {
             ---@param ev {data: {client_id: integer, params: lsp.ProgressParams}}
             callback = function(ev)
                 local client = vim.lsp.get_client_by_id(ev.data.client_id)
-                if not client or client.name == "pyright" then
+                if not client or client.name == "basedpyright" then
                     return
                 end
                 local value = ev.data.params
