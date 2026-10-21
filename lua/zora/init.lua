@@ -29,6 +29,21 @@ autocmd({ "BufWritePre" }, {
     pattern = "*",
     command = [[%s/\s\+$//e]],
 })
+--walk trouble's list when a diagnostics/quickfix view is open, otherwise the buffer's diagnostics
+--(stops at the last item, trouble's next doesnt wrap)
+local function diagnostic_jump(count)
+    local trouble = package.loaded["trouble"]
+    if trouble then
+        for _, mode in ipairs({ "qflist", "diagnostics" }) do
+            if trouble.is_open(mode) then
+                trouble[count > 0 and "next" or "prev"]({ mode = mode, skip_groups = true, jump = true })
+                return
+            end
+        end
+    end
+    vim.diagnostic.jump({ count = count, float = true })
+end
+
 autocmd('LspAttach', {
     group = ZoraGroup,
     callback = function(e)
@@ -39,10 +54,12 @@ autocmd('LspAttach', {
         vim.keymap.set("n", "<leader>vd", function() vim.diagnostic.open_float() end, opts)
         vim.keymap.set("n", "<leader>vf", function() vim.lsp.buf.code_action() end, opts)
         vim.keymap.set("n", "<leader>vrr", function() vim.lsp.buf.references() end, opts)
+        vim.keymap.set("n", "<leader>vi", function() vim.lsp.buf.implementation() end, opts)  --classes implementing/overriding it
+        vim.keymap.set("n", "<leader>vy", function() vim.lsp.buf.type_definition() end, opts) --the class/type of the thing under cursor
         vim.keymap.set("n", "<leader>vrn", function() vim.lsp.buf.rename() end, opts)
         vim.keymap.set("i", "<M-Space>", function() vim.lsp.buf.signature_help({ border = "rounded" }) end, opts)
-        vim.keymap.set("n", "<C-j>", function() vim.diagnostic.jump({ count = 1, float = true }) end, opts)
-        vim.keymap.set("n", "<C-k>", function() vim.diagnostic.jump({ count = -1, float = true }) end, opts)
+        vim.keymap.set("n", "<C-j>", function() diagnostic_jump(1) end, opts)
+        vim.keymap.set("n", "<C-k>", function() diagnostic_jump(-1) end, opts)
     end
 })
 --netrw configs
