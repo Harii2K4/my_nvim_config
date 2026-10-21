@@ -1,6 +1,12 @@
 return {
     "folke/trouble.nvim",
-    opts = {}, -- for default options, refer to the configuration section for custom setup.
+    opts = {
+        keys = {
+            -- same keys as jumping diagnostics in the buffer, moves through the list with preview
+            ["<c-j>"] = "next",
+            ["<c-k>"] = "prev",
+        },
+    },
 
     cmd = "Trouble",
     keys = {
@@ -14,27 +20,20 @@ return {
             "<cmd>Trouble symbols toggle focus=false<cr>",
             desc = "Symbols (Trouble)",
         },
-        -- {
-        --     "<leader>t",
-        --     "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
-        --     desc = "Current buffer Diagnostics (Trouble)",
-        -- },
-        -- {
-        --     "<leader>te",
-        --     "<cmd>Trouble diagnostics toggle  filter.buf=0 filter.severity = vim.diagnostic.severity.ERROR <cr>",
-        --     desc = "for providing only errors for current file",
-        -- },
         {
             "<leader>te",
-            "<cmd>Trouble diagnostics toggle filter.severity = vim.diagnostic.severity.ERROR <cr>",
-            desc = "for providing only errors for workspace",
+            function()
+                require("trouble").toggle({
+                    mode = "diagnostics",
+                    filter = { severity = vim.diagnostic.severity.ERROR },
+                })
+            end,
+            desc = "Errors in open files (Trouble)",
         },
-        vim.keymap.set("n", "]d", function()
-            require("trouble").next({ skip_groups = true, jump = true });
-        end),
-
-        vim.keymap.set("n", "[d", function()
-            require("trouble").prev({ skip_groups = true, jump = true });
-        end),
+        {
+            "<leader>tp",
+            function() require("zora.project_check").run() end,
+            desc = "Check whole project into quickfix (Trouble)",
+        },
     },
 }
