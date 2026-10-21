@@ -16,6 +16,9 @@ local function ColorMyPencils(theme)
     elseif theme == "forestbones" then
         vim.cmd.colorscheme("forestbones")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#7FBBB3' })
+    elseif theme == "zenwritten" then
+        vim.cmd.colorscheme("zenwritten")
+        vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#BBBBBB' })
     elseif theme == "nordbones" then
         vim.cmd.colorscheme("nordbones")
         vim.api.nvim_set_hl(0, 'FloatBorder', { fg = '#88C0D0' })
@@ -45,7 +48,7 @@ end
 
 local function changeTheme()
     vim.ui.select({ 'tokyonight(dark)', 'tokyonight-day(light)', 'rose-pine-moon(dark)', 'rose-pine-dawn(light)'
-    , 'forestbones', 'nordbones', 'zenburned', 'gruber', 'gruvbox' }, {
+    , 'forestbones', 'nordbones', 'zenburned', 'gruber', 'gruvbox', 'zenwritten' }, {
         prompt = 'Choose Your Theme Boy:(' .. getCurrTheme() .. ')',
         format_item = function(item)
             return ('%s'):format(item)
