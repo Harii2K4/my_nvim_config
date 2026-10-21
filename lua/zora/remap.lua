@@ -42,8 +42,8 @@ vim.keymap.set("n", "<leader>da", "ggVGc")
 --for moving from vertical to horizontal while keeping the cursor
 vim.keymap.set("n", "J", "mzJ`z")
 --for line movement in visual mode(Vs code alt + shift )
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv")
+vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv")
 --indent paragraph witout moving cursor
 vim.keymap.set("n", "=ap", "ma=ap'a")
 

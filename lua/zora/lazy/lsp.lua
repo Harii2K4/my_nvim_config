@@ -100,6 +100,15 @@ return {
                 javascriptreact = { "prettier" },
                 typescriptreact = { "prettier" },
             },
+            formatters = {
+                prettier = {
+                    -- indent with nvim's shiftwidth (4) instead of prettier's 2,
+                    -- a project's own .prettierrc still wins over these flags
+                    prepend_args = function(_, ctx)
+                        return { "--tab-width", tostring(ctx.shiftwidth), "--config-precedence", "prefer-file" }
+                    end,
+                },
+            },
             format_on_save = {
                 -- These options will be passed to conform.format()
                 timeout_ms = 500,
@@ -121,7 +130,7 @@ return {
                         enable = true,
                         defaultConfig = {
                             indent_style = "space",
-                            indent_size = "2",
+                            indent_size = "4",
                         },
                     },
                     diagnostics = {

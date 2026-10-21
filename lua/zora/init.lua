@@ -108,20 +108,30 @@ vim.filetype.add({
 -- })
 --
 --final solves the stupid indentation issues i keep having in js and ts
+--(not needed anymore, the issue was prettier using 2 spaces, now prettier uses 4 and treesitter indents)
+-- vim.api.nvim_create_autocmd("FileType", {
+--     pattern = {
+--         "javascript",
+--         "javascriptreact",
+--         "typescript",
+--         "typescriptreact",
+--         "html",
+--         "c"
+--     },
+--     callback = function()
+--         vim.opt_local.autoindent = true
+--         vim.opt_local.smartindent = true
+--         vim.opt_local.cindent = true
+--         vim.opt_local.indentexpr = ""
+--     end,
+-- })
+
+--4 spaces everywhere, nvim's own ftplugins set these to 2 (go and make keep real tabs)
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = {
-        "javascript",
-        "javascriptreact",
-        "typescript",
-        "typescriptreact",
-        "html",
-        "c"
-    },
+    pattern = { "scss", "yaml", "graphql", "typst", "nu" },
     callback = function()
-        vim.opt_local.autoindent = true
-        vim.opt_local.smartindent = true
-        vim.opt_local.cindent = true
-        vim.opt_local.indentexpr = ""
+        vim.opt_local.shiftwidth = 4
+        vim.opt_local.softtabstop = 4
     end,
 })
 

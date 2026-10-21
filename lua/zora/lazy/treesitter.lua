@@ -63,14 +63,12 @@ return {
 
                 -- 4. Start treesitter highlighting (safe)
                 pcall(vim.treesitter.start, args.buf, lang)
-            end,
-        })
 
-
-        -- Indentation (plugin-owned, optional)
-        vim.api.nvim_create_autocmd("FileType", {
-            callback = function()
-                vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                -- 5. Treesitter indentation, only for languages that have indent queries
+                --    (the rest like vim, make, dockerfile keep nvim's own indent files)
+                if vim.treesitter.query.get(lang, "indents") then
+                    vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+                end
             end,
         })
     end,
