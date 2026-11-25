@@ -10,6 +10,6 @@ return {
         },
     },
     -- Optional dependencies
-    dependencies = { { "nvim-mini/mini.icons", opts = {} } },
+    dependencies = { "nvim-mini/mini.nvim" },
     lazy = false,
 }
