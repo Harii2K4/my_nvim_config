@@ -71,6 +71,9 @@ return {
         ---keymaps
         --project files space+pf for search files
         vim.keymap.set('n', '<leader>pf', function()
+            builtin.find_files({ no_ignore = false, hidden = true })
+        end, {})
+        vim.keymap.set('n', '<leader>pF', function()
             builtin.find_files({ no_ignore = true, hidden = true })
         end, {})
         --to search git files
