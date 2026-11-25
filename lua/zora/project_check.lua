@@ -1,6 +1,7 @@
--- run the project's checkers on demand (basedpyright + ruff, tsc + eslint, cargo check),
+-- run the project's checkers on demand (basedpyright + ruff, tsc + eslint, cargo check, LuaLS),
 -- put everything in the quickfix list and open it in trouble
 local M = {}
+
 
 local root_markers = { "pyproject.toml", "setup.py", "requirements.txt", "package.json", "Cargo.toml", ".git" }
 
@@ -30,7 +31,7 @@ end
 local function pyright_args(root)
     local args = { vim.fn.exepath("basedpyright"), "--outputjson" }
     if has_pyright_config(root) then return args end
-    local analysis = vim.lsp.config.basedpyright.settings.basedpyright.analysis
+    local analysis = vim.tbl_get(vim.lsp.config.basedpyright or {}, "settings", "basedpyright", "analysis") or {}
     local config = vim.tbl_extend("force", {
         include = { root },
         executionEnvironments = { { root = root } },
@@ -48,10 +49,60 @@ local function pyright_args(root)
 end
 
 local function is_python(root, ft)
-    return ft == "python" or exists(root, "pyproject.toml") or exists(root, "setup.py") or exists(root, "requirements.txt")
+    return ft == "python" or exists(root, "pyproject.toml") or exists(root, "setup.py") or
+        exists(root, "requirements.txt")
+end
+
+local function lua_check(root)
+    local bin = vim.fn.exepath("lua-language-server")
+    if bin == "" then return end
+
+    local dir = vim.fn.tempname()
+    vim.fn.mkdir(dir, "p")
+    local report = vim.fs.joinpath(dir, "check.json")
+    local args = {
+        bin,
+        "--check=" .. root,
+        "--check_format=json",
+        "--check_out_path=" .. report,
+        "--logpath=" .. dir,
+        "--metapath=" .. vim.fs.joinpath(dir, "meta"),
+    }
+    local defaults = vim.tbl_get(vim.lsp.config.lua_ls or {}, "settings", "Lua")
+    local settings = require("zora.lua_ls").settings(root, defaults)
+    if settings and not exists(root, ".luarc.json") and not exists(root, ".luarc.jsonc") then
+        local config = vim.fs.joinpath(dir, "luarc.json")
+        vim.fn.writefile({ vim.json.encode({ Lua = settings }) }, config)
+        table.insert(args, "--configpath=" .. config)
+    end
+
+    return args, function(res)
+        local ok, lines = pcall(vim.fn.readfile, report)
+        vim.fn.delete(dir, "rf")
+        assert(ok and res.signal == 0 and (res.code == 0 or res.code == 1), "LuaLS did not complete its report")
+
+        local locations = {}
+        for uri, diagnostics in pairs(vim.json.decode(table.concat(lines, "\n"))) do
+            for _, diagnostic in ipairs(diagnostics) do
+                table.insert(locations, { uri = uri, range = diagnostic.range, diagnostic = diagnostic })
+            end
+        end
+        local items = vim.lsp.util.locations_to_items(locations, "utf-16")
+        for _, item in ipairs(items) do
+            local diagnostic = item.user_data.diagnostic
+            item.type = ({ "E", "W", "I", "N" })[diagnostic.severity]
+            item.text = ("[LuaLS %s] %s"):format(diagnostic.code, diagnostic.message)
+        end
+        return items
+    end
 end
 
 local checkers = {
+    {
+        name = "LuaLS",
+        enabled = function(_, ft) return ft == "lua" end,
+        cmd = lua_check,
+    },
     {
         name = "basedpyright",
         enabled = is_python,
@@ -174,14 +225,15 @@ local checkers = {
 }
 
 function M.run()
-    local root = vim.fs.root(0, root_markers) or vim.uv.cwd()
     local ft = vim.bo.filetype
+    local lua_root = ft == "lua" and vim.fs.root(0, { ".luarc.json", ".luarc.jsonc", ".git" })
+    local root = lua_root or vim.fs.root(0, root_markers) or vim.uv.cwd()
     local jobs, skipped = {}, {}
     for _, checker in ipairs(checkers) do
         if checker.enabled(root, ft) then
-            local cmd = checker.cmd(root)
+            local cmd, parse = checker.cmd(root)
             if cmd then
-                table.insert(jobs, { checker = checker, cmd = cmd })
+                table.insert(jobs, { name = checker.name, cmd = cmd, parse = parse or checker.parse })
             else
                 table.insert(skipped, checker.name)
             end
@@ -197,7 +249,7 @@ function M.run()
 
     local items, failed, pending = {}, {}, #jobs
     vim.notify(("project check: running %s"):format(table.concat(vim.tbl_map(function(j)
-        return j.checker.name
+        return j.name
     end, jobs), ", ")))
 
     local function finish()
@@ -206,7 +258,7 @@ function M.run()
             vim.notify("project check: failed " .. table.concat(failed, "\n"), vim.log.levels.ERROR)
         end
         if #items == 0 then
-            vim.notify("project check: no problems found")
+            if #failed == 0 then vim.notify("project check: no problems found") end
             return
         end
         require("trouble").open({ mode = "qflist" })
@@ -215,13 +267,13 @@ function M.run()
     for _, job in ipairs(jobs) do
         vim.system(job.cmd, { cwd = root, text = true }, function(res)
             vim.schedule(function()
-                local ok, found = pcall(job.checker.parse, res, root)
+                local ok, found = pcall(job.parse, res, root)
                 if ok then
                     vim.list_extend(items, found)
                 else
                     -- non json output usually means the tool itself crashed, show why
                     local why = vim.trim((res.stderr ~= "" and res.stderr or res.stdout):match("[^\n]*") or "")
-                    table.insert(failed, job.checker.name .. ": " .. why)
+                    table.insert(failed, job.name .. ": " .. (why ~= "" and why or tostring(found)))
                 end
                 pending = pending - 1
                 if pending == 0 then finish() end

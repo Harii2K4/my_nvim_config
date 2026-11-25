@@ -123,7 +123,11 @@ return {
         --lsp config  setups
         --lua
         vim.lsp.config('lua_ls', {
-            --lua server config
+            before_init = function(_, config)
+                if config.settings then
+                    config.settings.Lua = require("zora.lua_ls").settings(config.root_dir, config.settings.Lua)
+                end
+            end,
             settings = {
                 Lua = {
                     format = {
@@ -133,18 +137,8 @@ return {
                             indent_size = "4",
                         },
                     },
-                    diagnostics = {
-                        globals = { "vim" },
-                    },
                     workspace = {
-                        library = {
-                            vim.fn.expand("$VIMRUNTIME/lua"),
-                            vim.fn.stdpath("config") .. "/lua",
-                        },
                         checkThirdParty = false,
-                    },
-                    runtime = {
-                        version = 'LuaJIT',
                     },
                 }
             }
